@@ -1,0 +1,11 @@
+Service slider photos from Unsplash (unsplash.com/license: free for commercial use, no attribution required).
+glass-work.jpg  <-  https://images.unsplash.com/photo-1765766600457-abfd14dd502c
+facade-work.jpg  <-  https://images.unsplash.com/photo-1637393932938-b9c209e67d5c
+aluminium-doors-windows.jpg  <-  https://images.unsplash.com/photo-1723639905934-744ae9bbc3a0
+interior-works.jpg  <-  https://images.unsplash.com/photo-1746021375306-9dec0f637732
+glass-handrails.jpg  <-  https://images.unsplash.com/photo-1767555026364-b2b17d7dc455
+glazing-works.jpg  <-  https://images.unsplash.com/photo-1600849201385-980094c9037a
+industrial-fabrication.jpg  <-  https://images.unsplash.com/photo-1714504904786-b6732390b206
+canopy-glass.jpg  <-  https://images.unsplash.com/photo-1790303121327-26fa7b7b7eb7
+curtain-wall.jpg  <-  https://images.unsplash.com/photo-1641787354718-46774dd8f94a
+kerala-hero.jpg  <-  https://images.unsplash.com/photo-1678780910715-9592ca6d2098

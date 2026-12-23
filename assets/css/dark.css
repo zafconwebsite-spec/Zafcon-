@@ -1,0 +1,140 @@
+/* =====================================================================
+   ZAFCON — FULL DARK THEME
+   Loaded last on every page. Remove the <link> to dark.css to go back to white.
+   Ground: near-black with a teal tint · text: soft white · accent: aqua (text) + brand teal (fills)
+   ===================================================================== */
+:root {
+  --bg: #071012;
+  --card: #0F1B1E;
+  --card-2: #152427;
+  --ink: #EEF5F5;
+  --ink-2: #AFC0C2;
+  --muted: #7F9396;
+  --faint: #4C5E61;
+  --line: rgba(255, 255, 255, .1);
+  --dark: #030809;
+  --tint: rgba(117, 206, 222, .1);
+  --tint-2: rgba(117, 206, 222, .22);
+  --solid: #0B1F23;             /* dark fill used where the light theme used ink */
+  color-scheme: dark;
+}
+html { background: var(--bg); }
+::selection { background: var(--aqua); color: #04181B; }
+
+/* ---------- text accents: aqua instead of dark teal ---------- */
+.lbl, .tag, .kw, .kw .wi, .more, .stat h3, .info-list a:hover,
+.feat__card:hover h3, .nl:hover h3, .kitem:hover h3 { color: var(--aqua); }
+.lbl::before, .tag::before { background: var(--aqua); }
+.pill, .values .pill { background: var(--tint); color: var(--aqua); }
+.svc-index a:hover, .svc-index a.is-on, .svc-index a[aria-current] { color: var(--aqua); background: var(--tint); }
+.svc-index a.is-active { color: #fff; background: var(--brand); }
+
+/* ---------- fills that used to be black (ink) ---------- */
+.btn:not(.btn--line):not(.btn--light):not(.btn--glass):not(.btn--ghost) { --b: var(--brand); --c: #fff; color: #fff; }
+.btn:not(.btn--line):not(.btn--light):not(.btn--glass):not(.btn--ghost):hover { color: #04181B; }
+.btn:not(.btn--line):not(.btn--light):not(.btn--glass):not(.btn--ghost)::before { background: var(--aqua); }
+.btn.btn--line, .cloud--hero .btn.btn--line { --b: transparent; --c: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(117,206,222,.55); }
+.btn.btn--line::before { background: var(--aqua); }
+.btn.btn--line:hover { color: #04181B; }
+.btn.btn--light, .btn.btn--glass, .btn.btn--ghost { --b: #fff; --c: var(--brand-deep); color: var(--brand-deep); }
+.btn.btn--light:hover, .btn.btn--glass:hover, .btn.btn--ghost:hover { color: #fff; }
+.circ, .circ:disabled { background: var(--brand); color: #fff; }
+.circ:hover { background: var(--aqua); color: #04181B; }
+.skip, .tile:hover, .cloud__card:hover { background: var(--brand); color: #fff; }
+.acc__item.is-open .ic { background: var(--aqua); color: #04181B; }
+.totop { background: var(--brand); color: #fff; }
+.socials a { color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(117,206,222,.3); background: rgba(255,255,255,.03); }
+.socials a:hover { background: var(--aqua); color: #04181B; box-shadow: none; }
+.wa { background: #12262A; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+
+/* ---------- navigation ---------- */
+@media (min-width: 1025px) { .nav.is-pill .nav__bar, body.menu-open .nav .nav__bar { background: rgba(10, 22, 25, .66); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 10px 40px rgba(0,0,0,.4); } }
+.nav .nav__logo .l-colour { display: none !important; }
+.nav .nav__logo .l-white { display: block !important; }
+.nav__links a:hover { background: rgba(255,255,255,.08); }
+.nav.is-pill .nav__cta { background: var(--brand); color: #fff; }
+.nav .nav__menu, .nav.is-pill .nav__menu { background: #12262A; color: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.1); }
+.nav .nav__menu:hover, .nav.is-pill .nav__menu:hover { background: var(--brand); color: #fff; }
+.burger i { background: currentColor; }
+
+/* wheel menu */
+.menu, .menu.menu--wheel { background: var(--bg); color: var(--ink); }
+.wheel__ring { background: rgba(117,206,222,.05); box-shadow: inset 0 0 0 1px rgba(117,206,222,.2); }
+.wheel__n.is-on, .wheel__go:hover .wheel__t { color: var(--aqua); }
+
+/* ---------- cards & surfaces ---------- */
+.car__slide { background: var(--card); box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.06); }
+.faq .acc__q::before { background: var(--card-2); color: var(--ink); box-shadow: none; }
+.faq .acc__item.is-open .ic, .faq .acc__item.is-open .acc__q:hover .ic { background: var(--aqua); color: #04181B; }
+.field input, .field textarea, .field select { background: var(--card); color: var(--ink); border-color: rgba(255,255,255,.08); }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); }
+.ba__lbl { background: rgba(7,16,18,.8); color: #fff; }
+.lb__x { background: #fff; color: #04181B; }
+.hx { background: var(--bg); }
+.cloud--hero .cloud__copy p { color: var(--ink-2); }
+@media (max-width: 1024px) { .svc-index { background: var(--bg); } }
+
+/* hero project card + contact panel */
+.cloud__card { background: rgba(15,27,30,.85); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 10px 30px rgba(0,0,0,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.cloud__card:hover { background: var(--brand); color: #fff; }
+.split__panel { background: rgba(9,20,23,.9); color: var(--ink); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.split__panel .kw { color: var(--aqua); }
+
+/* the two "dark sections" get a slightly lifted panel so they still read as their own band */
+.sec--dark { --dk: #0C1A1D; }
+
+/* ---------- footer: fade from the page colour into deeper teal ---------- */
+.ft.ft--fade { background: linear-gradient(180deg, var(--bg) 0%, #0A1E22 22%, #0E3A42 44%, #0A2A30 62%, #051315 82%, #020707 100%); }
+
+/* ---------- FAQ panel ---------- */
+.wrap.faq { background: linear-gradient(180deg, #10201F 0%, #0C1A1C 50%, #081315 100%); box-shadow: inset 0 0 0 1px rgba(117,206,222,.1); }
+.faq .faq__intro .lbl { background: var(--tint); }
+.faq .acc__item { background: linear-gradient(rgba(255,255,255,.04), rgba(255,255,255,.04)) padding-box, linear-gradient(transparent, transparent) border-box; }
+.faq .acc__item.is-open { background: linear-gradient(#0E2226, #0E2226) padding-box, linear-gradient(110deg, var(--aqua), var(--brand) 50%, var(--aqua)) border-box; }
+.faq .acc__q .ic { background: var(--brand); color: #fff; }
+.faq .acc__q:hover .ic { background: var(--aqua); color: #04181B; }
+.faq .acc__item.is-open .ic, .faq .acc__item.is-open .acc__q:hover .ic { background: var(--aqua); color: #04181B; box-shadow: 0 0 0 3px rgba(117,206,222,.2); }
+.faq .acc__item.is-open .acc__q::before { background: var(--brand); color: #fff; }
+
+/* =====================================================================
+   DARK SECTIONS — Projects + Glass Décor on deep teal-charcoal
+   ===================================================================== */
+.sec--dark { --dk: #0A1A1D; --dk-2: #112A2F; background: var(--dk); color: #E9F3F4; position: relative; }
+.sec--dark::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 50% at 85% 0%, rgba(117,206,222,.10), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(17,114,132,.18), transparent 70%); }
+.sec--dark > * { position: relative; }
+.sec--dark .lbl { color: var(--aqua); }
+.sec--dark .lbl::before { background: var(--aqua); }
+.sec--dark h2, .sec--dark .sh__t { color: #fff; }
+.sec--dark .kw { color: var(--aqua); }
+.sec--dark .sh__n p { color: rgba(233,243,244,.7); }
+.sec--dark .more { color: #fff; }
+.sec--dark .more .ar { color: var(--aqua); }
+/* project cards */
+.sec--dark .stk__card { box-shadow: 0 0 0 1px rgba(117,206,222,.14), 0 40px 80px rgba(0,0,0,.45); }
+.sec--dark .stk:nth-child(1) .stk__card { background: #0E3A42; }
+.sec--dark .stk:nth-child(2) .stk__card { background: #11505B; }
+.sec--dark .stk:nth-child(3) .stk__card { background: #0C2E34; }
+/* glass décor strip + socials */
+.sec--dark .arc__item { box-shadow: 0 20px 40px rgba(0,0,0,.4); background: var(--dk-2); }
+.sec--dark .socials a { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(117,206,222,.35); background: rgba(255,255,255,.03); }
+.sec--dark .socials a:hover { background: var(--aqua); color: var(--dk); box-shadow: none; }
+@media (max-width: 760px) {
+  .sec--dark .stk__t { color: #fff; }
+  .sec--dark .stk__tags .pill { background: rgba(117,206,222,.14); color: var(--aqua); }
+}
+
+/* client logos on dark: light silhouettes, full colour on hover */
+.logos--img img { filter: grayscale(1) invert(1) brightness(1.15); opacity: .7; }
+.logos--img span:hover img { filter: none; opacity: 1; }
+
+/* plain section labels on dark */
+html body .lbl, html body .tag { color: var(--aqua); background: none; }
+html body .lbl--light, html body .tag--light { color: rgba(255,255,255,.85); }
+html body .faq .faq__intro .lbl { background: none; }
+
+/* Glass décor arch on dark */
+.sec--dark .halo__t { color: #fff; }
+.sec--dark .halo__body p { color: rgba(233,243,244,.72); }
+.sec--dark .arc--halo .arc__item { box-shadow: 0 22px 44px rgba(0,0,0,.45), 0 0 0 1px rgba(117,206,222,.10); }
+@media (max-width: 760px) { html body .sec--dark .arc--halo .arc__item { box-shadow: 0 6px 14px rgba(0,0,0,.35); } }
