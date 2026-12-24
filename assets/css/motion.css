@@ -845,3 +845,8 @@ html:not(.is-light) .info-list .ci { color: #75CEDE; }
 
 /* stat cards side by side: keep the three headings on one line even when a text is short */
 @media (min-width: 761px) { .stats--tilt .stat p { min-height: 3lh; } }
+
+/* footer contact: country and region headings */
+.ft2__col .ft2__ctry { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: #fff; }
+.ft2__col .ft2__city { margin: 2px 0 8px; font-size: 13.5px; font-weight: 500; line-height: 1.4; color: #75CEDE; }
+.ft2__col ul + .ft2__ctry { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); }
