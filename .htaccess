@@ -1,0 +1,21 @@
+# Clean page addresses: /about instead of /about.html
+Options -MultiViews
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Home page has one address: /
+RewriteCond %{THE_REQUEST} \s/+(index|home)(\.html|/)?[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# Old .html addresses and trailing slashes go to the clean address
+RewriteCond %{THE_REQUEST} \s/+(about|services|contact|kerala)(\.html|/+)[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Clean address shows the page file
+RewriteRule ^(about|services|contact|kerala)$ $1.html [L]
+</IfModule>

@@ -12,13 +12,13 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var subs = {
-    "index.html": "Aluminium & glass works",
-    "about.html": "Who we are",
-    "services.html": "What we do",
-    "kerala.html": "Our Kerala branch",
-    "contact.html": "Talk to our team"
+    "/": "Aluminium & glass works",
+    "/about": "Who we are",
+    "/services": "What we do",
+    "/kerala": "Our Kerala branch",
+    "/contact": "Talk to our team"
   };
-  var here = location.pathname.split("/").pop() || "index.html";
+  var here = location.pathname.replace(/\/+$/, "").replace(/(\/index)?\.html$/, "") || "/";
   var items = links.map(function (a, i) {
     var href = a.getAttribute("href");
     return { href: href, text: a.textContent.trim(), sub: subs[href] || "", num: (i < 9 ? "0" : "") + (i + 1) };
