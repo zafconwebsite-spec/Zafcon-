@@ -496,3 +496,29 @@ body.menu-open .nav .nav__bar { background: rgba(255,255,255,.62); }
   .nav.is-pill .nav__links a { padding: 9px 18px; border-radius: 20px; }
   .nav.is-pill .nav__links a[aria-current="page"] { background: rgba(17,17,17,.07); }
 }
+.qs__d { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: 38ch; }
+
+/* contact page: UAE and India side by side */
+.reach { display: grid; grid-template-columns: 1fr 1fr; }
+.reach__col { min-width: 0; }
+.reach__col + .reach__col { padding-left: clamp(16px, 2vw, 30px); border-left: 1px solid var(--line); }
+.reach__col:first-child { padding-right: clamp(12px, 1.6vw, 24px); }
+.reach__h { margin: 0 0 18px; padding-bottom: 14px; font-size: 22px; font-weight: 600; line-height: 1.2; border-bottom: 2px solid var(--brand); }
+.reach ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.reach .ci-li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; }
+.reach .ci { margin-top: 3px; color: var(--brand); }
+.reach .ci-li > span { min-width: 0; overflow-wrap: anywhere; }
+.reach a:hover { color: var(--brand); }
+html:not(.is-light) .reach .ci, html:not(.is-light) .reach a:hover { color: #75CEDE; }
+.form .form__h { margin: 0 0 8px; }
+.wrap.contact { padding-bottom: clamp(48px, 6vw, 88px); }
+@media (max-width: 1180px) { .contact { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 600px) {
+  .reach { grid-template-columns: 1fr; gap: 34px; }
+  .reach__col:first-child { padding-right: 0; }
+  .reach__col + .reach__col { padding-left: 0; border-left: 0; }
+  .reach ul { gap: 6px; }
+  .reach .ci-li { font-size: 16px; }
+  .reach a { display: inline-block; padding: 6px 0; }
+  .reach .ci { margin-top: 9px; }
+}
