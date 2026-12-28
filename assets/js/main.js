@@ -58,8 +58,20 @@
     var q = $(".acc__q", item);
     q.addEventListener("click", function () {
       var open = !item.classList.contains("is-open");
+      // only one question stays open at a time
+      if (open) $$(".acc__item.is-open", item.parentNode).forEach(function (other) {
+        other.classList.remove("is-open");
+        $(".acc__q", other).setAttribute("aria-expanded", "false");
+      });
       item.classList.toggle("is-open", open);
       q.setAttribute("aria-expanded", open ? "true" : "false");
+      // a long answer closing above can pull this question off the top: bring it back
+      if (open) setTimeout(function () {
+        var top = item.getBoundingClientRect().top;
+        if (top >= 90 || !item.classList.contains("is-open")) return;
+        var y = window.scrollY + top - 100;
+        if (lenis) lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: "smooth" });
+      }, 700);
       if (window.ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 650);
     });
   });
