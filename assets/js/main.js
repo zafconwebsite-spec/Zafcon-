@@ -53,6 +53,13 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
   $$("#menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
 
+  // clean address: once the page has jumped to its section, drop the "#section" part
+  function cleanHash() {
+    if (location.hash && history.replaceState) history.replaceState(history.state, "", location.pathname + location.search);
+  }
+  window.addEventListener("load", function () { setTimeout(cleanHash, 300); });
+  window.addEventListener("hashchange", function () { setTimeout(cleanHash, 0); });
+
   // accordions
   $$(".acc__item").forEach(function (item, i) {
     var q = $(".acc__q", item);

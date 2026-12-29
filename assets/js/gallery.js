@@ -8,12 +8,13 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lenis = function () { return window.__lenis; };
 
-  $$(".arc").forEach(function (arc) {
-    var items = $$(".arc__item", arc);
+  $$(".arc, .pgal").forEach(function (arc) {
+    var items = $$(".arc__item, .pgal__item", arc);
+    var label = arc.getAttribute("data-label") || "Glass décor photo";
     if (!items.length) return;
     arc.removeAttribute("aria-hidden");
     arc.setAttribute("role", "list");
-    arc.setAttribute("aria-label", "Glass décor photos");
+    arc.setAttribute("aria-label", label + "s");
     items.forEach(function (el, i) {
       el.setAttribute("role", "button");
       el.setAttribute("tabindex", "0");
@@ -37,8 +38,8 @@
       if (lb) return;
       cur = i;
       lb = document.createElement("div");
-      lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Glass décor photo");
-      lb.innerHTML = '<div class="lb__bg"></div><img class="lb__img" alt="Glass décor by Zafcon"><span class="lb__count" aria-live="polite"></span>' +
+      lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", label);
+      lb.innerHTML = '<div class="lb__bg"></div><img class="lb__img" alt="' + label + ' by Zafcon"><span class="lb__count" aria-live="polite"></span>' +
         '<button class="lb__nav lb__prev" type="button" aria-label="Previous photo">←</button><button class="lb__nav lb__next" type="button" aria-label="Next photo">→</button><button class="lb__x" type="button">Close</button>';
       var big = lb.querySelector(".lb__img");
       big.src = srcOf(i);

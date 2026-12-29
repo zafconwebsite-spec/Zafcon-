@@ -522,3 +522,20 @@ html:not(.is-light) .reach .ci, html:not(.is-light) .reach a:hover { color: #75C
   .reach a { display: inline-block; padding: 6px 0; }
   .reach .ci { margin-top: 9px; }
 }
+
+/* India page: project photos, tap to open large (gallery.js) */
+.pgal { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; aspect-ratio: 1.8; }
+.pgal__item { position: relative; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: var(--r); overflow: hidden; background: var(--card); cursor: pointer; }
+.pgal__item:first-child { grid-row: span 2; }
+.pgal__item:last-child { grid-column: span 2; }
+.pgal__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.pgal__item:last-child img { object-position: 50% 33%; }
+.pgal__item:nth-child(3) img { object-position: 50% 80%; }
+.pgal__item:hover img { transform: scale(1.05); }
+.pgal__item:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .pgal { grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; gap: 10px; }
+  .pgal__item { aspect-ratio: 3 / 4; }
+  .pgal__item:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 9 / 10; }
+  .pgal__item:last-child { aspect-ratio: 4 / 3; }
+}
