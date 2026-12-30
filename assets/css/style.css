@@ -539,3 +539,34 @@ html:not(.is-light) .reach .ci, html:not(.is-light) .reach a:hover { color: #75C
   .pgal__item:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 9 / 10; }
   .pgal__item:last-child { aspect-ratio: 4 / 3; }
 }
+
+/* Glass partitions page */
+.gp-h { margin-bottom: clamp(32px, 3.6vw, 52px); }
+.h2.gp-h { max-width: 24ch; }
+.gp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(24px, 4vw, 64px); align-items: start; }
+.gp-two .h2 { max-width: 18ch; }
+.gp-text { display: grid; gap: 16px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+.gp-types { gap: clamp(28px, 3vw, 44px) 16px; }
+.gp-types .kitem h3 { font-size: 18px; }
+.gp-types .kitem p { font-size: 15px; line-height: 1.55; margin-top: 6px; }
+.gp-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; text-align: left; }
+.gp-table th, .gp-table td { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; color: var(--ink-2); }
+.gp-table thead th { padding-top: 0; font-size: 14px; color: var(--muted); }
+.gp-table tbody th { width: 18%; font-size: 17px; font-weight: 500; color: var(--ink); }
+.gp-cost { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gp-cost .incl { padding: clamp(20px, 2.2vw, 30px); }
+.gp-cost h3 { font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.01em; margin-bottom: 10px; }
+.gp-cost .incl li { font-size: 15px; }
+.gp-note { margin-top: 18px; font-size: 15px; color: var(--ink-2); max-width: 70ch; }
+@media (max-width: 1024px) { .gp-types { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .gp-two, .gp-cost { grid-template-columns: 1fr; }
+  .gp-types { grid-template-columns: 1fr; }
+  .gp-table, .gp-table tbody, .gp-table tr, .gp-table th, .gp-table td { display: block; width: auto; }
+  .gp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gp-table tbody { display: grid; gap: 10px; }
+  .gp-table tbody tr { padding: 18px; border-radius: var(--r); background: var(--card); }
+  .gp-table tbody th { padding: 0 0 8px; border: 0; font-size: 18px; }
+  .gp-table td { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); }
+  .gp-table td::before { content: attr(data-l); color: var(--muted); font-size: 14px; }
+}

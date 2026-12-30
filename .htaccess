@@ -13,9 +13,9 @@ RewriteCond %{THE_REQUEST} \s/+(index|home)(\.html|/)?[\s?] [NC]
 RewriteRule ^ / [R=301,L]
 
 # Old .html addresses and trailing slashes go to the clean address
-RewriteCond %{THE_REQUEST} \s/+(about|services|contact|kerala)(\.html|/+)[\s?] [NC]
+RewriteCond %{THE_REQUEST} \s/+(about|services|contact|kerala|glass-partitions)(\.html|/+)[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 
 # Clean address shows the page file
-RewriteRule ^(about|services|contact|kerala)$ $1.html [L]
+RewriteRule ^(about|services|contact|kerala|glass-partitions)$ $1.html [L]
 </IfModule>
