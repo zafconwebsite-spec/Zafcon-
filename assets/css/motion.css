@@ -782,7 +782,13 @@ html body .faq .faq__intro .lbl { height: auto; padding: 0; background: none; fo
 .stack .stk__img::after { display: none; }
 /* contact block: keep the white caption readable on bright photos */
 .split__cap { text-shadow: 0 1px 12px rgba(0,0,0,.45); }
-@media (max-width: 760px) { .split__media::after { background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.62)); } }
+.split__media { overflow: hidden; } /* the moving photo never shows below its shade */
+@media (max-width: 760px) {
+  .split__media { -webkit-mask: linear-gradient(#000 74%, transparent 98%); mask: linear-gradient(#000 74%, transparent 98%); } /* the photo melts into the dark box */
+  .split__media::after { background: linear-gradient(180deg, rgba(14,14,14,0) 32%, rgba(14,14,14,.66) 76%); }
+  .split .split__cap { top: 200px; }
+  .split .split__panel { margin-top: -14px; }
+}
 
 /* page heroes: no blur — a clean dark shade from the bottom-left keeps the text readable and the photo sharp */
 .hx__blur { display: none !important; }
