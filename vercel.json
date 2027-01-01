@@ -3,7 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/index", "destination": "/", "permanent": true }
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/posts/:slug", "destination": "/blog/:slug", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/blog/:slug", "destination": "/posts/:slug" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }

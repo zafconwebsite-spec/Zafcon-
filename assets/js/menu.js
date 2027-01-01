@@ -16,10 +16,12 @@
     "/about": "Who we are",
     "/services": "What we do",
     "/kerala": "Our Kerala branch",
+    "/blog": "Guides and advice",
     "/contact": "Talk to our team"
   };
   var here = location.pathname.replace(/\/+$/, "").replace(/(\/index)?\.html$/, "") || "/";
   if (here === "/glass-partitions") here = "/services"; // a service page: the menu opens on Services
+  if (here.indexOf("/blog/") === 0) here = "/blog"; // an article: the menu opens on Blog
   var items = links.map(function (a, i) {
     var href = a.getAttribute("href");
     return { href: href, text: a.textContent.trim(), sub: subs[href] || "", num: (i < 9 ? "0" : "") + (i + 1) };
